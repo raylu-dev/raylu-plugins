@@ -29,7 +29,7 @@ For each step in the source skill, identify which Raylu MCP tools can replace or
 **Company data & lookup**
 - `search_companies` — disambiguate by name across the warehouse
 - `get_company` / `get_companies` — full firmographic profile (single or bulk)
-- `research_company` — research and start tracking a company
+- `lookup_company` — add a company to your Raylu companies and return its profile
 - `list_companies` — list all saved companies
 
 **Firmographic search**
@@ -44,7 +44,7 @@ For each step in the source skill, identify which Raylu MCP tools can replace or
 
 **Contacts & outreach**
 - `find_company_contact` — verified email + phone for the primary contact
-- `list_strategies`, `create_strategy` — outreach cadences
+- `list_strategies`, `get_cadence`, `create_cadence`, `edit_cadence`, `copy_cadence` — outreach cadences
 - `generate_campaign` — generate a full sequence
 - `start_campaign`, `pause_campaign`, `cancel_campaign`, `complete_campaign_step`
 - `update_email`, `rewrite_email` — edit individual emails
@@ -69,7 +69,7 @@ Present the full mapping table to the user. Explicitly flag any source steps tha
 Look beyond 1-to-1 replacement. Suggest improvements the original skill couldn't access:
 - Can a market map replace a multi-step research loop?
 - Can an AI enrichment column automate something the user was doing manually per company?
-- Can `research_company` + `find_company_contact` + `generate_campaign` be chained instead of run separately?
+- Can `lookup_company` + `find_company_contact` + `generate_campaign` be chained instead of run separately?
 - Can a scheduled routine (`setup_sourcing_routine`) replace something the user runs ad-hoc?
 - Can a saved list (`create_list` + `add_companies_to_list_or_map`) replace a spreadsheet?
 

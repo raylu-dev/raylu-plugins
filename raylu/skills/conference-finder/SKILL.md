@@ -7,7 +7,7 @@ description: Use when the user wants to know which conference to attend. Trigger
 
 Answer "which conference should we go to?" from Raylu's conference catalogue, each company's conference history in Raylu, and the user's lists, maps and deal score. The result is the top 8 to 10 conferences with dates, city and the reason, plus a recommendation.
 
-Requires the single `conferences` tool. If it is unavailable, report that this account lacks conference access. Calls use `{"request":{"operation":"...", ...}}`. Read the live tool schema for each operation.
+Requires the `conferences` tool. If it is absent but `conference_search`, `company_conferences`, `conference_attendees` and `conference_lookups_list` are present, follow "If the account has separate conference tools" in the companies skill, which maps each operation to its tool and lists the steps that have no equivalent. If neither is available, report that this account lacks conference access. Calls use `{"request":{"operation":"...", ...}}`. Read the live tool schema for each operation.
 
 Ask one question per message. Skip any question the user already answered. The time window (next 6 months) and location (no limit) have defaults: use them without asking and state them in the output.
 
