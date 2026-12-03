@@ -7,7 +7,7 @@ description: Use when the user is going to a conference and wants to know which 
 
 Answer "who should we meet at this conference, and what do we talk about?" from the conference's attendee list in Raylu, the user's deal score, and the user's CRM. The result is a ranked table of companies worth meeting, the ones a teammate already owns set apart, and a one-page prep for each company kept.
 
-**Required:** the single `conferences` tool. If it is missing, report that conference access is unavailable for this account. Every call uses `{"request":{"operation":"...", ...}}`; use the live input schema for operation-specific fields.
+**Required:** the `conferences` tool. If it is absent but `conference_search`, `company_conferences`, `conference_attendees` and `conference_lookups_list` are present, follow "If the account has separate conference tools" in the companies skill, which maps each operation to its tool and lists the steps that have no equivalent. If neither is available, report that conference access is unavailable for this account. Every call uses `{"request":{"operation":"...", ...}}`; use the live input schema for operation-specific fields.
 
 **Optional, and the skill still runs without them:**
 - No deal score (`list_scoring_definitions` returns none, or `score_companies` is missing): use the fallback ranking in Step D.

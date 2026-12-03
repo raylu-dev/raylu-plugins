@@ -27,4 +27,4 @@ The plugin registers the Raylu MCP server (`https://mcp.raylu.ai/mcp`) automatic
 
 Each skill is plain Markdown under `skills/<name>/SKILL.md`: a `description` (when Claude should use it) followed by step-by-step instructions. Copy, tweak, and reuse.
 
-Conference workflows use one `conferences` tool with operation-specific requests; no separate conference tools are required. Availability follows the connected account’s conference access.
+Conference workflows use the `conferences` tool with operation-specific requests. Accounts that have the four separate conference tools instead (`conference_search`, `company_conferences`, `conference_attendees`, `conference_lookups_list`) are handled too; some steps, such as refresh and export, are not available there. Availability follows the connected account’s conference access.
