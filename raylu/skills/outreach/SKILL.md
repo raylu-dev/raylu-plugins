@@ -23,7 +23,7 @@ Ask: "Who should we reach out to? Do you have a specific person in mind, or shou
 Ask: "What kind of outreach sequence are you running?"
 - Call list_strategies to show available cadences (e.g., "Founder Intro", "Diligence Outreach", "Follow-up After Event").
 - Present the options with step counts and intervals so the user can pick.
-- If none fit, ask the user to describe the cadence they want and call create_strategy with:
+- If none fit, ask the user to describe the cadence they want and call create_cadence with:
   - Number of steps (e.g., 4-touch sequence)
   - Days between steps (e.g., Day 0, Day 3, Day 7, Day 14)
   - Channel mix (email only, email + LinkedIn, etc.)

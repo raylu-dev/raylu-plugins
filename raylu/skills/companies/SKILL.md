@@ -100,7 +100,7 @@ CRITICAL: Only use column names EXACTLY as listed in the table above. Do not inv
 
 ## Mode C: Conferences and company attendance
 
-Use the single `conferences` MCP tool for conference discovery, company attendance, attendee rosters, and conference actions. Its input is `{"request":{"operation":"...", ...}}`. Inspect the live tool schema for the fields accepted by each operation. Do not look for separate conference tools.
+Use the single `conferences` MCP tool for conference discovery, company attendance, attendee rosters, and conference actions. Its input is `{"request":{"operation":"...", ...}}`. Inspect the live tool schema for the fields accepted by each operation. If `conferences` is absent, use the separate conference tools described below.
 
 | Operation | Purpose |
 |---|---|
@@ -116,6 +116,21 @@ Use the single `conferences` MCP tool for conference discovery, company attendan
 | `mark_seen` | Acknowledge the attendee snapshot the user has reviewed. |
 | `delete` | Remove the user's saved lookup without removing the conference or its attendees from Raylu. |
 
+### If the account has separate conference tools
+
+Some accounts have four conference tools instead of `conferences`: `conference_search`, `company_conferences`, `conference_attendees` and `conference_lookups_list`. Use them this way:
+
+| `conferences` operation | Separate tool |
+|---|---|
+| `search` | `conference_search`, with `query` and filters such as industries, countries, event_type, date_from and date_to. Pass `page` to continue. |
+| `company_attendance` | `company_conferences`. It reads recorded history only, and the company must already be in the user's companies. Add it first with `lookup_company`. |
+| `attendees` | `conference_attendees`. Pass `lookup_id` to read a saved roster. To start a new one, pass `edition_id` and `event_id` together from search. A new lookup adds every attendee to the user's companies, so confirm with the user first. |
+| `saved` | `conference_lookups_list` |
+
+These operations have no separate tool: `refresh_company`, `refresh`, `submit`, `sectors`, `locations`, `export`, `mark_seen` and `delete`. Tell the user that step isn't available on their account and carry on with the rest. To save attendees as a list, use `create_list`, then `add_companies_to_list_or_map`.
+
+If neither `conferences` nor these four tools are present, report that conference access is unavailable for the connected account.
+
 ### Read first, then act
 
 - Read company attendance with `{"request":{"operation":"company_attendance","company":"example.com"}}`. Resolve ambiguous companies before continuing. A read does not save the company or start a refresh.
@@ -127,4 +142,4 @@ Use the single `conferences` MCP tool for conference discovery, company attendan
 - Use `delete` only for the saved lookup the user explicitly requested removing; clarify its identity if ambiguous. For a requested list or export, execute the requested action without adding a separate approval step.
 - Export returns CSV content. If it exceeds the tool's limit, report the error and narrow the selection. Never present truncated CSV as complete or invent a download link.
 
-If `conferences` is absent, report that conference access is unavailable for the connected account. Do not substitute general web knowledge for the user's Raylu data.
+If neither `conferences` nor the separate conference tools are present, report that conference access is unavailable for the connected account. Do not substitute general web knowledge for the user's Raylu data.

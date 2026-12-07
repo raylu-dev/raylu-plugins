@@ -41,4 +41,4 @@ The recurring run should:
 2. DISCOVER — run firmographic_search with the user's filters. If an existing map, also pull get_list_or_map_rows with score/isInCRM/hasOutreachCampaign columns. Rows come one page at a time, so read every page before counting, filtering, or deduping.
 3. FILTER — keep companies matching all criteria. Remove duplicates.
 4. PRESENT — show table with Company, Domain, Headcount, Location, Score, Funding, Why Source. Ask user to approve/skip each.
-5. EXECUTE — for approved: research_company, find_company_contact, generate_campaign with chosen strategy.
+5. EXECUTE — for approved: lookup_company, find_company_contact, generate_campaign with chosen strategy.

@@ -14,7 +14,7 @@ The Raylu tools these skills rely on include:
 - **Conferences** — `conferences`, one multifunction tool for catalogue search, company attendance, rosters, refresh, saved lookups, lists and CSV exports.
 - **Lists and market maps** — `search_lists_and_maps`, `get_list_or_map`, `get_list_or_map_rows`, `create_list`, `add_companies_to_list_or_map`, `start_market_map`, `update_market_map`, `create_ai_enrich_column`, `enrich_list_or_map`, `create_ma_map`, `setup_ma_mapping`
 - **Scoring** — `list_scoring_definitions`, `score_companies`
-- **Outreach** — `find_company_contact`, `list_strategies`, `create_strategy`, `generate_campaign`, `start_campaign`
+- **Outreach** — `find_company_contact`, `list_strategies`, `create_cadence`, `generate_campaign`, `start_campaign`
 - **Meeting prep** — `meeting_prep_brief`
 - **Automation** — `setup_sourcing_routine`, `get_run_status`
 
