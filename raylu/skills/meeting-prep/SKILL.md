@@ -11,7 +11,7 @@ Walk through these steps ONE AT A TIME with the user. Do not skip steps.
 
 Before doing anything, confirm two connectors are available:
 
-1. A Google Calendar connector (e.g. the Claude Google Calendar connector). If it isn't connected, stop and ask the user to enable it — do not try to fake it.
+1. A Google Calendar connector in the AI app you are using. If it isn't connected, stop and ask the user to enable it — do not try to fake it.
 2. The Raylu MCP (you should see `get_company`, `meeting_prep_brief`, `firmographic_search` available).
 
 Then ask the user:
@@ -65,7 +65,7 @@ After delivery, print a compact summary: "Briefed N upcoming meetings, skipped M
 
 ## Step F (optional): Schedule it
 
-To get briefs that land ~1 hour before each meeting automatically, suggest the user create a scheduled task (Claude Scheduled Tasks, or any scheduler that can invoke a workflow):
+To get briefs that land ~1 hour before each meeting automatically, suggest the user create a scheduled task (the AI app's scheduled tasks, or any scheduler that can invoke a workflow):
 
 - Cadence: every 30 minutes
 - Lookahead: 75 minutes

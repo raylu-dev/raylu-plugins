@@ -12,9 +12,9 @@ You are helping someone get oriented with the Raylu plugin. Walk through these s
 Display this message:
 
 ```
-Raylu for Claude
+Raylu for your AI assistant
 
-Raylu brings live company intelligence, market mapping, sourcing, and outreach into Claude.
+Raylu brings live company intelligence, market mapping, sourcing, and outreach into your AI assistant.
 This plugin gives you ready-to-run workflows backed by Raylu's data and tools.
 ```
 
