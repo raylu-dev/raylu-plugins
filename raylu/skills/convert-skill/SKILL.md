@@ -5,10 +5,10 @@ description: Use when the user wants to convert an existing custom skill, prompt
 
 # Custom Skill Converter
 
-Take any custom Claude skill, prompt, or workflow and rewrite it as a Raylu-optimized version that uses our MCP tools. Walk through these steps ONE AT A TIME. Do not skip steps.
+Take any custom AI skill, prompt, or workflow and rewrite it as a Raylu-optimized version that uses our MCP tools. Walk through these steps ONE AT A TIME. Do not skip steps.
 
 ## Step A: Ingest the Source Skill
-Ask: "Paste the skill, prompt, or workflow you want to convert. It can be a Markdown file, a system prompt, a set of instructions, or rough notes — anything that describes what you want Claude to do."
+Ask: "Paste the skill, prompt, or workflow you want to convert. It can be a Markdown file, a system prompt, a set of instructions, or rough notes — anything that describes what you want the AI assistant to do."
 
 Read the full text carefully. Do NOT skim. Identify:
 - The skill's name and primary objective
@@ -81,7 +81,7 @@ Generate the new skill using this exact structure (matches the existing Raylu wo
 1. **Title** — preserve or refine the original skill's name
 2. **One-line objective** — what the skill does, written as an imperative
 3. **Top-level rule** — e.g., "Walk through these steps ONE AT A TIME. Do not skip steps."
-4. **Optional autonomy rule** — if Claude should act without confirmation in certain cases, state it up front
+4. **Optional autonomy rule** — if the assistant should act without confirmation in certain cases, state it up front
 5. **Steps** — `## Step A`, `## Step B`, etc. Each step must:
    - Lead with the user-facing question (if any), formatted as `Ask: "..."`
    - Name the exact Raylu tool calls in order
